@@ -10,33 +10,144 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as SSurveySlugRouteImport } from './routes/s/$surveySlug'
+import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
+import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as DashboardSurveysNewRouteImport } from './routes/dashboard/surveys/new'
+import { Route as DashboardSurveysSurveyIdResponsesRouteImport } from './routes/dashboard/surveys/$surveyId/responses'
+import { Route as DashboardSurveysSurveyIdBuilderRouteImport } from './routes/dashboard/surveys/$surveyId/builder'
+import { Route as DashboardSurveysSurveyIdBrandingRouteImport } from './routes/dashboard/surveys/$surveyId/branding'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SSurveySlugRoute = SSurveySlugRouteImport.update({
+  id: '/s/$surveySlug',
+  path: '/s/$surveySlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthVerifyRoute = AuthVerifyRouteImport.update({
+  id: '/auth/verify',
+  path: '/auth/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardSurveysNewRoute = DashboardSurveysNewRouteImport.update({
+  id: '/dashboard/surveys/new',
+  path: '/dashboard/surveys/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardSurveysSurveyIdResponsesRoute =
+  DashboardSurveysSurveyIdResponsesRouteImport.update({
+    id: '/dashboard/surveys/$surveyId/responses',
+    path: '/dashboard/surveys/$surveyId/responses',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DashboardSurveysSurveyIdBuilderRoute =
+  DashboardSurveysSurveyIdBuilderRouteImport.update({
+    id: '/dashboard/surveys/$surveyId/builder',
+    path: '/dashboard/surveys/$surveyId/builder',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DashboardSurveysSurveyIdBrandingRoute =
+  DashboardSurveysSurveyIdBrandingRouteImport.update({
+    id: '/dashboard/surveys/$surveyId/branding',
+    path: '/dashboard/surveys/$surveyId/branding',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/verify': typeof AuthVerifyRoute
+  '/s/$surveySlug': typeof SSurveySlugRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/surveys/new': typeof DashboardSurveysNewRoute
+  '/dashboard/surveys/$surveyId/branding': typeof DashboardSurveysSurveyIdBrandingRoute
+  '/dashboard/surveys/$surveyId/builder': typeof DashboardSurveysSurveyIdBuilderRoute
+  '/dashboard/surveys/$surveyId/responses': typeof DashboardSurveysSurveyIdResponsesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/verify': typeof AuthVerifyRoute
+  '/s/$surveySlug': typeof SSurveySlugRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/dashboard/surveys/new': typeof DashboardSurveysNewRoute
+  '/dashboard/surveys/$surveyId/branding': typeof DashboardSurveysSurveyIdBrandingRoute
+  '/dashboard/surveys/$surveyId/builder': typeof DashboardSurveysSurveyIdBuilderRoute
+  '/dashboard/surveys/$surveyId/responses': typeof DashboardSurveysSurveyIdResponsesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/verify': typeof AuthVerifyRoute
+  '/s/$surveySlug': typeof SSurveySlugRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/surveys/new': typeof DashboardSurveysNewRoute
+  '/dashboard/surveys/$surveyId/branding': typeof DashboardSurveysSurveyIdBrandingRoute
+  '/dashboard/surveys/$surveyId/builder': typeof DashboardSurveysSurveyIdBuilderRoute
+  '/dashboard/surveys/$surveyId/responses': typeof DashboardSurveysSurveyIdResponsesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth/login'
+    | '/auth/verify'
+    | '/s/$surveySlug'
+    | '/dashboard/'
+    | '/dashboard/surveys/new'
+    | '/dashboard/surveys/$surveyId/branding'
+    | '/dashboard/surveys/$surveyId/builder'
+    | '/dashboard/surveys/$surveyId/responses'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth/login'
+    | '/auth/verify'
+    | '/s/$surveySlug'
+    | '/dashboard'
+    | '/dashboard/surveys/new'
+    | '/dashboard/surveys/$surveyId/branding'
+    | '/dashboard/surveys/$surveyId/builder'
+    | '/dashboard/surveys/$surveyId/responses'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth/login'
+    | '/auth/verify'
+    | '/s/$surveySlug'
+    | '/dashboard/'
+    | '/dashboard/surveys/new'
+    | '/dashboard/surveys/$surveyId/branding'
+    | '/dashboard/surveys/$surveyId/builder'
+    | '/dashboard/surveys/$surveyId/responses'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthLoginRoute: typeof AuthLoginRoute
+  AuthVerifyRoute: typeof AuthVerifyRoute
+  SSurveySlugRoute: typeof SSurveySlugRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardSurveysNewRoute: typeof DashboardSurveysNewRoute
+  DashboardSurveysSurveyIdBrandingRoute: typeof DashboardSurveysSurveyIdBrandingRoute
+  DashboardSurveysSurveyIdBuilderRoute: typeof DashboardSurveysSurveyIdBuilderRoute
+  DashboardSurveysSurveyIdResponsesRoute: typeof DashboardSurveysSurveyIdResponsesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +159,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$surveySlug': {
+      id: '/s/$surveySlug'
+      path: '/s/$surveySlug'
+      fullPath: '/s/$surveySlug'
+      preLoaderRoute: typeof SSurveySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/verify': {
+      id: '/auth/verify'
+      path: '/auth/verify'
+      fullPath: '/auth/verify'
+      preLoaderRoute: typeof AuthVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/surveys/new': {
+      id: '/dashboard/surveys/new'
+      path: '/dashboard/surveys/new'
+      fullPath: '/dashboard/surveys/new'
+      preLoaderRoute: typeof DashboardSurveysNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/surveys/$surveyId/responses': {
+      id: '/dashboard/surveys/$surveyId/responses'
+      path: '/dashboard/surveys/$surveyId/responses'
+      fullPath: '/dashboard/surveys/$surveyId/responses'
+      preLoaderRoute: typeof DashboardSurveysSurveyIdResponsesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/surveys/$surveyId/builder': {
+      id: '/dashboard/surveys/$surveyId/builder'
+      path: '/dashboard/surveys/$surveyId/builder'
+      fullPath: '/dashboard/surveys/$surveyId/builder'
+      preLoaderRoute: typeof DashboardSurveysSurveyIdBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/surveys/$surveyId/branding': {
+      id: '/dashboard/surveys/$surveyId/branding'
+      path: '/dashboard/surveys/$surveyId/branding'
+      fullPath: '/dashboard/surveys/$surveyId/branding'
+      preLoaderRoute: typeof DashboardSurveysSurveyIdBrandingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthLoginRoute: AuthLoginRoute,
+  AuthVerifyRoute: AuthVerifyRoute,
+  SSurveySlugRoute: SSurveySlugRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  DashboardSurveysNewRoute: DashboardSurveysNewRoute,
+  DashboardSurveysSurveyIdBrandingRoute: DashboardSurveysSurveyIdBrandingRoute,
+  DashboardSurveysSurveyIdBuilderRoute: DashboardSurveysSurveyIdBuilderRoute,
+  DashboardSurveysSurveyIdResponsesRoute:
+    DashboardSurveysSurveyIdResponsesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

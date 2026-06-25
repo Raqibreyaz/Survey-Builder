@@ -3,11 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --local",
     "deploy": "wrangler deploy",
     "cf-typegen": "wrangler types",
     "postinstall": "wrangler types",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply survey-builder-db --local",
+    "db:seed:local": "wrangler d1 execute survey-builder-db --local --file=migrations/seed.sql"
   },
   "dependencies": {
     "hono": "^4.12.22"

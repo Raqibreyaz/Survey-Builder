@@ -6,7 +6,7 @@
 
 # SDE Intern — Branded Survey Builder
 
-Welcome. This is a ~1-week take-home for the SDE intern role at **[DoCoDeGo](https://docodego.com/)** — an open framework for teams accountable for what AI produces in their name.
+Welcome. This is a ~4-days take-home for the SDE intern role at **[DoCoDeGo](https://docodego.com/)** — an open framework for teams accountable for what AI produces in their name.
 
 This assignment exists to test exactly what we care about: can you direct AI tools to ship something real, and then stand behind every line of the result?
 

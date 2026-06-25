@@ -2,25 +2,31 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sde-intern-task-api",
   "main": "src/index.ts",
-  "compatibility_date": "2026-05-22",
+  "compatibility_date": "2024-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
-  }
+  },
 
-  // Add bindings here as you need them, then run `pnpm cf-typegen` to refresh `Env` types.
-  //
-  // Examples:
-  //
-  // "d1_databases": [
-  //   { "binding": "DB", "database_name": "survey-builder", "database_id": "<id>" }
-  // ],
-  //
-  // "kv_namespaces": [
-  //   { "binding": "SESSIONS", "id": "<id>" }
-  // ],
-  //
-  // "r2_buckets": [
-  //   { "binding": "ASSETS", "bucket_name": "survey-builder-assets" }
-  // ]
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "survey-builder-db",
+      "database_id": "local-dev-placeholder",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "SESSIONS",
+      "id": "local-dev-placeholder"
+    }
+  ],
+
+  "vars": {
+    "COOKIE_SECRET": "dev-secret-change-in-prod-minimum-32-chars-long",
+    "APP_URL": "http://localhost:5173",
+    "EMAIL_FROM": "noreply@localhost"
+  }
 }
